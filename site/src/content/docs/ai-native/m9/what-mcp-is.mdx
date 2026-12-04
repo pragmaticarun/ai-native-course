@@ -21,6 +21,8 @@ What a server can offer:
 
 Plus client-side features a server can ask for: **elicitation** (ask the user something), sampling (ask the client's model), roots.
 
+The TypeScript SDK 2.4.0 added experimental **Skills over MCP** ([SEP-2640](https://modelcontextprotocol.io/seps/2640)): a server can ship skills alongside its tools, and the client loads a skill only when it's needed. As of late November 2026 that work is in **public beta in Claude and Claude Code** (on by default for Pro, Max and Ultra plans; Team plans need an admin to enable it). **MCP Tasks** (long-running work the server can run in the background) and **Elicitation** (the server pauses mid-call to ask the user for input) are now generally available in Claude and Claude Code for those same consumer plans, and rolling out to Team and Enterprise. File Uploads is still coming. Source: [Skills over MCP, Tasks and more](https://claude.com/resources/articles/skills-over-mcp-tasks-and-more) (Anthropic).
+
 What MCP does **not** standardise: which model you use, how the host decides when to call tools, your agent loop, or your security policy. A server can describe a tool as read-only (`readOnlyHint`); only the host can decide to trust that.
 
 ## The 2026-07-28 revision
@@ -35,7 +37,7 @@ Earlier revisions (up to 2025-11-25) open a **session**: the client sends `initi
 Both eras coexist. The SDKs used here negotiate: the client probes `server/discover`, and falls back to `initialize` when the server is 2025-era. The tests in this module run every server on **both** revisions.
 
 <Aside type="note" title="Measured, not assumed">
-In this repo: the Python `mcp` 2.3.0 client defaults to negotiating (`mode="auto"`); the TypeScript 2.4.0 client defaults to `'legacy'` unless you set `versionNegotiation: { mode: "auto" }`; the Rust `rmcp` 3.11.0 server negotiated 2026-07-28; the Kotlin SDK 0.16.0 tops out at 2025-11-25.
+In this repo: the Python `mcp` 2.3.0 client defaults to negotiating (`mode="auto"`); the TypeScript 2.4.0 client defaults to `'legacy'` unless you set `versionNegotiation: { mode: "auto" }`; the Rust `rmcp` 3.12.1 server negotiated 2026-07-28; the Kotlin SDK 0.16.0 tops out at 2025-11-25.
 </Aside>
 
 ## How the spec evolves

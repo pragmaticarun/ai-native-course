@@ -18,16 +18,16 @@ import { Aside } from "@astrojs/starlight/components";
 
 <Snippet path="examples/python/m13/llama_quant.py" />
 
-Run on the course box (x86 "Intel Xeon Processor", 4 threads) on 17 Nov 2026, llama.cpp **b12428** (a post-v1.0.0 build; its tools report `version: 1.0.0-dev (build 12428)`), `stories15M.gguf` F32, 128-token context, our own 1,000-word eval text:
+Run on the course box (x86 "Intel Xeon Processor", 8 CPUs with 1 thread per core; the measurement script always uses 4 threads) on 4 Dec 2026, llama.cpp **b12774** (the v1.1.0 build, published 26 Nov 2026; its tools report `version: 1.1.0-dev (build 12774, commit 171527522)`), `stories15M.gguf` F32, 128-token context, our own 1,000-word eval text:
 
 | quant | size MB | PPL | PPL/F32 | mean KLD | same top-1 % | prompt t/s | gen t/s |
 |---|---|---|---|---|---|---|---|
-| F32 | 98.4 | 5.282 | 1.0 | 0.0 | 100.0 | 13444.2 | 1352.9 |
-| Q8_0 | 26.7 | 5.289 | 1.0014 | 0.0011 | 97.4 | 35872.2 | 3610.7 |
-| Q4_K_M | 21.0 | 5.429 | 1.0279 | 0.0269 | 90.7 | 17956.7 | 3071.7 |
-| Q4_0 | 19.1 | 5.939 | 1.1243 | 0.1114 | 83.3 | 37984.4 | 4154.0 |
+| F32 | 98.4 | 5.282 | 1.0 | 0.0 | 100.0 | 12442.7 | 1243.4 |
+| Q8_0 | 26.7 | 5.289 | 1.0014 | 0.0011 | 97.4 | 31947.2 | 3185.7 |
+| Q4_K_M | 21.0 | 5.429 | 1.0279 | 0.0269 | 90.7 | 17438.1 | 2941.8 |
+| Q4_0 | 19.1 | 5.944 | 1.1253 | 0.1115 | 83.3 | 36014.0 | 4038.0 |
 
-The first version of this table (14 Nov 2026) used **b12359**, the v1.0.0 build. Re-running b12359 on the same box straight after the table above gave the same sizes and the same F32, Q8_0 and Q4_K_M quality numbers, and Q4_0 at PPL 5.944 / KLD 0.1115 / 83.3% (5.939 / 0.1114 / 83.3% on b12428), so the bump changed no quality number beyond run-to-run noise. Its speeds were lower in that run (e.g. Q8_0 prompt 23,513 t/s, generation 2,674 t/s), but speeds on a shared box vary between runs, so don't read the difference as a b12428 speed-up.
+The previous table (17 Nov 2026) used **b12428**, a post-v1.0.0 build on the same box (then described as 4 threads). Quality numbers were unchanged within noise: sizes, F32 / Q8_0 / Q4_K_M PPL and KLD, and same top-1 were identical; Q4_0 went from PPL 5.939 / KLD 0.1114 to 5.944 / 0.1115, inside the run-to-run range already noted (Q4_0 PPL has been 5.94 in some runs, 6.02 in another). Speeds were a little lower in this run, but speeds on a shared box vary, so don't read the difference as a regression. The first version of the table (14 Nov 2026) used **b12359**, the v1.0.0 build, and is kept as fixed input for Ex 13.2.
 
 What to take from it (and what not to):
 
@@ -35,7 +35,8 @@ What to take from it (and what not to):
 - Q8_0 was nearly lossless here; Q4_0 lost noticeably (17% of next-token picks changed); Q4_K_M sat between them.
 - **Q4_K_M was slower than Q4_0 and Q8_0 on this CPU and model.** Speed depends on kernels and hardware; don't assume.
 - Repeated runs moved some numbers (Q4_0 PPL has been 5.94 in some runs, 6.02 in another). Treat the last digits as noise and check tasks, not just perplexity.
-- A real finding: `-ctk q8_0` (quantized KV cache) **failed on this model** (on both b12359 and b12428): "K cache type q8_0 with block size 32 does not divide n_embd_head_k=48". Quantized KV caches need a head dimension divisible by the block size.
+- A real finding: `-ctk q8_0` (quantized KV cache) **failed on this model** (on b12359, b12428 and b12774): "K cache type q8_0 with block size 32 does not divide n_embd_head_k=48". Quantized KV caches need a head dimension divisible by the block size.
+- llama.cpp **v1.1.0 deprecates the old `llama_batch` API** in favour of `llama_batch_ext` and `llama_process`. The course does not call `llama_batch`.
 - These are x86 numbers on a toy model. **No A73 numbers** until measured on the phone (*untested*).
 
 The CI `llamacpp` job downloads the same release and model and re-runs this table on every push (assertions check ordering, not exact values).
@@ -78,7 +79,7 @@ Read vendor tables by chip ID (SM7325), not marketing name, and check the date y
 - Memory-mapped GGUF weights + page cache: on Android, a model that "fits" can still get paged out under memory pressure; measure peak RSS and first-token time after the app has been backgrounded.
 
 ## Sources
-- llama-quantize: https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md · perplexity tool: https://github.com/ggml-org/llama.cpp/tree/master/tools/perplexity
+- llama-quantize: https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md · perplexity tool: https://github.com/ggml-org/llama.cpp/tree/master/tools/perplexity · v1.1.0: https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.0
 - stories15M GGUF: https://huggingface.co/ggml-org/models/tree/main/tinyllamas
 - ORT quantization: https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html · QNN EP: https://onnxruntime.ai/docs/execution-providers/QNN-ExecutionProvider.html
 - LiteRT Qualcomm NPU: https://developers.google.com/edge/litert/next/qualcomm · ExecuTorch Qualcomm: https://docs.pytorch.org/executorch/stable/backends-qualcomm.html

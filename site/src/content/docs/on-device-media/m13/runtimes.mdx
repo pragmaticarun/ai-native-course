@@ -1,6 +1,6 @@
 ---
 title: "L13.5 Bring-your-own-model runtimes"
-description: "LiteRT-LM, migrating off the deprecated MediaPipe LLM Inference API, llama.cpp v1.0, ExecuTorch, ONNX Runtime GenAI and MLC LLM, compared on formats, accelerators, tool calling and licensing."
+description: "LiteRT-LM, migrating off the deprecated MediaPipe LLM Inference API, llama.cpp v1.1, ExecuTorch, ONNX Runtime GenAI and MLC LLM, compared on formats, accelerators, tool calling and licensing."
 sidebar:
   order: 5
 ---
@@ -9,22 +9,22 @@ import { Aside } from "@astrojs/starlight/components";
 
 | Runtime | Version (checked) | Model format | A73 path | Tool calling | Licence (GitHub) |
 |---|---|---|---|---|---|
-| **LiteRT-LM** | 0.19.1 | `.litertlm` | CPU (XNNPACK) baseline; GPU "verify on device" | supported (per docs) | Apache-2.0 |
-| **llama.cpp** | v1.0.0; course pin build b12428 | GGUF | CPU (arm64 NEON); Adreno 642L not on the OpenCL verified list | via `llama-server` / chat templates | MIT |
+| **LiteRT-LM** | 0.20.0 | `.litertlm` | CPU (XNNPACK) baseline; GPU "verify on device"; handwritten NPU components off by default unless the model bundle or a flag enables them | supported (per docs) | Apache-2.0 |
+| **llama.cpp** | v1.1.0; course pin build b12774 | GGUF | CPU (arm64 NEON); Adreno 642L not on the OpenCL verified list | via `llama-server` / chat templates | MIT |
 | **ExecuTorch** | v1.6.0 (Maven `executorch-android` 1.5.1) | `.pte` | XNNPACK CPU; Qualcomm backend excludes SM7325 | in your app code | BSD-style (GitHub reports NOASSERTION) |
 | **ONNX Runtime GenAI** | 0.20.0 (ORT 1.32.0); install from PyPI/Maven/npm only while its GitHub repo is private ([L13.6](/ai-native-course/on-device-media/m13/quantization/)) | ONNX | CPU; QNN EP on HTP is a stretch | in your app code | MIT |
 | **MLC LLM** | not verified (no stable release) | MLC | conceptual only | — | Apache-2.0 |
 | MediaPipe LLM Inference | tasks-genai 0.10.35, **deprecated** | `.task` | migrate to LiteRT-LM | — | — |
 
-What we actually ran: **llama.cpp b12428 on x86 CPU** (b12359, the v1.0.0 build, before 17 Nov 2026) (quantize, perplexity, bench: [L13.6](/ai-native-course/on-device-media/m13/quantization/)) and **ONNX Runtime 1.32.0 on x86 CPU**. LiteRT-LM, ExecuTorch and ORT GenAI were **not run** (they need Android or model exports outside this module's scope).
+What we actually ran: **llama.cpp b12774 on x86 CPU** (the v1.1.0 build; earlier tables used b12359, then b12428) (quantize, perplexity, bench: [L13.6](/ai-native-course/on-device-media/m13/quantization/)) and **ONNX Runtime 1.32.0 on x86 CPU**. LiteRT-LM, ExecuTorch and ORT GenAI were **not run** (they need Android or model exports outside this module's scope). The LiteRT runtime itself is pinned at **2.4.1** (2.4.0 notes: FlashAttention on Android OpenCL, MoE, lower GPU memory for 4-bit weights; 2.4.1 is a bug-fix release). It was not run here.
 
-<Aside type="note" title="A llama.cpp v1.0.0 detail">
-The `v1.0.0` GitHub release carries no binaries, just `nightly-tag.txt`, which points at build `b12359`. llama.cpp ships a numbered `bNNNNN` build for every merge, and v1.0.0 is still the latest tag, so the course pins a build: since 17 Nov 2026 that is `b12428` (published 16 Nov 2026), downloaded as `llama-b12428-bin-ubuntu-x64.tar.gz`, whose tools report `version: 1.0.0-dev (build 12428)`.
+<Aside type="note" title="A llama.cpp v1.1.0 detail">
+The `v1.1.0` GitHub release (26 Nov 2026) carries no binaries of its own; its notes point at nightly build `b12774`, published the same morning. llama.cpp still ships a numbered `bNNNNN` build for every merge, so the course pins that build: `llama-b12774-bin-ubuntu-x64.tar.gz`, whose tools report `version: 1.1.0-dev (build 12774, commit 171527522)`. v1.0.0 is no longer the latest tag. v1.1.0 deprecates the old `llama_batch` API in favour of `llama_batch_ext` and `llama_process`; the course does not call `llama_batch`.
 </Aside>
 
 ## LiteRT-LM on Android (documented)
 
-Kotlin `Engine` / `Conversation` with a streaming `Flow`; `.litertlm` models from the A73 ladder; initialise **off the main thread**; CPU backend first, GPU tried on the device; check the ABI (`arm64-v8a`). Migrating from MediaPipe's `LlmInference` is Ex 13.4 (*untested*).
+Kotlin `Engine` / `Conversation` with a streaming `Flow`; `.litertlm` models from the A73 ladder; initialise **off the main thread**; CPU backend first, GPU tried on the device; check the ABI (`arm64-v8a`). From **0.20.0**, handwritten NPU components default to off unless the `.litertlm` bundle metadata or a runtime flag enables them (KV-cache updates on ring-buffer models are the exception). The A73 still has no LiteRT NPU path (Qualcomm AI Engine Direct lists SM8450 → SM8850, not SM7325). Migrating from MediaPipe's `LlmInference` is Ex 13.4 (*untested*).
 
 ## Kotlin notes
 - One engine per process, owned by one thread; share it through a repository object, and close it when the last `ViewModel` goes away.
@@ -34,6 +34,7 @@ Kotlin `Engine` / `Conversation` with a streaming `Flow`; `.litertlm` models fro
 
 ## Sources
 - LiteRT-LM: https://github.com/google-ai-edge/LiteRT-LM · Android guide: https://developers.google.com/edge/litert-lm/android
-- llama.cpp: https://github.com/ggml-org/llama.cpp · v1.0 post: https://huggingface.co/blog/ggml-org/llama-cpp-v1 · Android: https://github.com/ggml-org/llama.cpp/blob/master/docs/android.md
+- llama.cpp: https://github.com/ggml-org/llama.cpp · v1.1.0: https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.0 · v1.0 post: https://huggingface.co/blog/ggml-org/llama-cpp-v1 · Android: https://github.com/ggml-org/llama.cpp/blob/master/docs/android.md
+- LiteRT 2.4.0 / 2.4.1: https://github.com/google-ai-edge/LiteRT/releases/tag/v2.4.0 · https://github.com/google-ai-edge/LiteRT/releases/tag/v2.4.1 · LiteRT-LM 0.20.0: https://github.com/google-ai-edge/LiteRT-LM/releases/tag/v0.20.0
 - ExecuTorch: https://docs.pytorch.org/executorch/stable/index.html · ORT GenAI: https://onnxruntime.ai/docs/genai/
 - MLC LLM: https://llm.mlc.ai/docs/ · MediaPipe LLM Inference (deprecated): https://developers.google.com/edge/mediapipe/solutions/genai/llm_inference

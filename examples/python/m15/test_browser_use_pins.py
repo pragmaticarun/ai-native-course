@@ -1,8 +1,8 @@
-"""Checks browser_use_notes against the real browser-use 1.0.8 package.
+"""Checks browser_use_notes against the real browser-use 1.0.9 package.
 
 Skipped unless browser-use is installed: its exact pins (pydantic-ai-slim 2.66.0,
 pydantic 2.14.3) conflict with the course lock, so CI runs this file in an isolated env:
-    uv run --isolated --no-project --with browser-use==1.0.8 --with pytest==9.2.0 \\
+    uv run --isolated --no-project --with browser-use==1.0.9 --with pytest==9.2.0 \\
         pytest -c ../pytest.ini ../examples/python/m15/test_browser_use_pins.py
 Nothing here constructs an Agent or calls a model (no key, no network).
 """
@@ -29,7 +29,7 @@ FIXTURE = Path(__file__).parent / "fixtures" / "browser_use_judgements.json"
 
 
 def test_installed_version_is_the_course_pin():
-    assert importlib.metadata.version("browser-use") == "1.0.8"
+    assert importlib.metadata.version("browser-use") == "1.0.9"
 
 
 def test_default_model_is_bu_4_0():

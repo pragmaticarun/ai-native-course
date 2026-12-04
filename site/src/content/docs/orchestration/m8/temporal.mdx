@@ -26,6 +26,8 @@ The workflow file is bundled by the worker and may only import `@temporalio/work
 
 The test uses `TestWorkflowEnvironment.createTimeSkipping()`: `env.sleep("3 days")` takes milliseconds. One step fails once after its side effect, and the idempotency key keeps the effect single.
 
+The course pins **temporalio 1.37.0** (Python) and **@temporalio/* 1.27.0** (TypeScript). Both add Cloud API v0.27.0 bindings and an opt-in, recorded-on-first-task mode for preserving workflow task boundaries during replay (off by default, for new workflows only). The existing replay tests still pass: a new history records flag 2 off (the 1.36.1 default), and a v1 history recorded on 1.36.0 with flag 2 set still replays. [Python 1.37.0](https://github.com/temporalio/sdk-python/releases/tag/1.37.0) · [TypeScript 1.27.0](https://github.com/temporalio/sdk-typescript/releases/tag/v1.27.0).
+
 <Snippet path="examples/ts/m8/m8.test.ts" />
 
 ### Python
