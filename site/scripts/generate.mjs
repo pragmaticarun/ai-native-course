@@ -97,12 +97,12 @@ ${rows(rustDeps)}
 ## Tools run by the tests (not lockfile-managed)
 | Tool | Version | Where |
 |---|---|---|
-| GitHub Spec Kit (\`specify\`) | v1.4.3 (git tag; checked 24 Nov 2026) | M10; CI \`speckit\` job runs \`uvx --from git+https://github.com/github/spec-kit.git@v1.4.3 specify init\` |
+| GitHub Spec Kit (\`specify\`) | v1.4.7 (git tag; checked 4 Dec 2026) | M10; CI \`speckit\` job runs \`uvx --from git+https://github.com/github/spec-kit.git@v1.4.7 specify init\` |
 | git | runner's version | M10 hooks, M11 worktrees and sandbox repos |
-| llama.cpp | build b12428 (post-v1.0.0; prebuilt \`llama-b12428-bin-ubuntu-x64.tar.gz\`; checked 17 Nov 2026) | M13 quantization; CI \`llamacpp\` job with \`stories15M.gguf\` from \`ggml-org/models\` |
-| browser-use | 1.0.8 (PyPI; isolated env, not in \`uv.lock\`, because its exact pins conflict with the course lock; checked 24 Nov 2026) | M15 API check, \`examples/python/m15/test_browser_use_pins.py\`; no agent run |
+| llama.cpp | v1.1.0 build b12774 (prebuilt \`llama-b12774-bin-ubuntu-x64.tar.gz\`; checked 4 Dec 2026) | M13 quantization; CI \`llamacpp\` job with \`stories15M.gguf\` from \`ggml-org/models\` |
+| browser-use | 1.0.9 (PyPI; isolated env, not in \`uv.lock\`, because its exact pins conflict with the course lock; checked 4 Dec 2026) | M15 API check, \`examples/python/m15/test_browser_use_pins.py\`; no agent run |
 | Playwright browsers | Chromium bundled with \`playwright\` (Python, locked above) | M15 sandbox agents; CI runs \`playwright install --with-deps chromium\` |
-| ffmpeg / ffprobe | Ubuntu package on the CI runner (7.1.5 on the course box; FFmpeg 9.1, 20 Nov 2026, is the newest release and is not used) | M8, M9, M14 |
+| ffmpeg / ffprobe | Ubuntu package on the CI runner (7.1.5 on the course box; FFmpeg 9.1, 20 Nov 2026, is still the newest 9.1 release; 9.0.3 'Lei', 28 Nov 2026, is the newest 9.0, and neither is used) | M8, M9, M14 |
 | GStreamer | Ubuntu packages on the CI runner (1.28.9 from conda-forge on the course box) | M14 pipeline validator (\`gst-launch-1.0\`, base/good plugins) |
 
 ## Site (\`site/pnpm-lock.yaml\`)

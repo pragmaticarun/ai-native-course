@@ -1,10 +1,14 @@
-"""L15.2: what browser-use 1.0.4-1.0.8 changed, as a cost lesson and an eval lesson.
+"""L15.2: what browser-use 1.0.4-1.0.9 changed, as a cost lesson and an eval lesson.
 
 No browser-use import here: the facts are copied from the release notes, the docs' model
-card and the 1.0.8 source, and `test_browser_use_pins.py` checks them against the real
-browser-use 1.0.8 package (CI installs it in an isolated environment; its exact pins conflict
+card and the 1.0.9 source, and `test_browser_use_pins.py` checks them against the real
+browser-use 1.0.9 package (CI installs it in an isolated environment; its exact pins conflict
 with the course lock).
 
+* 1.0.9: `rotate_proxy()` gives a cloud browser a new exit IP without dropping tabs or
+  cookies, used when a page blocks the current IP (pass rate 48% → 62% on 11 blocking
+  sites). Claude prompt caching now works on OpenRouter and Bedrock routes, not only
+  the direct Anthropic API.
 * 1.0.8: the judge asks as one more turn of the run (`judge_cached`), so the provider reads
   the run's prefix from its prompt cache; if that turn calls a tool or doesn't answer the
   schema, it falls back to the separate judge (`judge_run`) and you pay for both

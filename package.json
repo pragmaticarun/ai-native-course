@@ -11,16 +11,16 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@langchain/core": "1.4.1",
+    "@langchain/core": "1.5.1",
     "@langchain/langgraph": "1.7.5",
     "@modelcontextprotocol/client": "2.4.0",
     "@modelcontextprotocol/server": "2.4.0",
-    "@temporalio/activity": "1.26.0",
-    "@temporalio/client": "1.26.0",
-    "@temporalio/testing": "1.26.0",
-    "@temporalio/worker": "1.26.0",
-    "@temporalio/workflow": "1.26.0",
-    "ai": "7.0.173",
+    "@temporalio/activity": "1.27.0",
+    "@temporalio/client": "1.27.0",
+    "@temporalio/testing": "1.27.0",
+    "@temporalio/worker": "1.27.0",
+    "@temporalio/workflow": "1.27.0",
+    "ai": "7.0.188",
     "zod": "4.6.7"
   },
   "devDependencies": {

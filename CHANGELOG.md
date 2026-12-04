@@ -2,6 +2,48 @@
 
 All notable changes to the course. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.9.0] - 2026-12-04 (weekly freshness update of 30 Nov 2026)
+
+Applies the updates from the 30 Nov 2026 weekly check, approved by Arunkumar ("Apply ALL updates"). Pins re-checked against their registries and GitHub releases on 4 Dec 2026. Releases less than 24 hours old on 4 Dec were not pinned (see "Skipped").
+
+### Changed (HIGH)
+- **llama.cpp** v1.0.0 / b12428 → **v1.1.0 / b12774** (M13, CI `llamacpp` job). The `v1.1.0` tag (26 Nov 2026) has no binaries; they ship on nightly build b12774, whose tools report `version: 1.1.0-dev (build 12774, commit 171527522)`. v1.1.0 deprecates the old `llama_batch` API in favour of `llama_batch_ext` and `llama_process`; the course does not call `llama_batch`. The syllabus no longer says v1.0.0 is the latest tag.
+- **L13.6 table re-measured** on the course box (x86 "Intel Xeon Processor", 8 CPUs / 1 thread per core; the script always uses 4 threads) on 4 Dec 2026. Quality numbers were unchanged within noise vs b12428: sizes and F32 / Q8_0 / Q4_K_M PPL and KLD identical; Q4_0 PPL 5.939 → 5.944, KLD 0.1114 → 0.1115. `-ctk q8_0` still fails with "block size 32 does not divide n_embd_head_k=48". Ex 13.2 keeps the 14 Nov b12359 table as fixed input.
+- **LiteRT** 2.3.2 → **2.4.1** (SYLLABUS §2.3, M13 runtimes). 2.4.0's notes (now published) add FlashAttention on Android OpenCL, MoE, and lower GPU memory for 4-bit weights; 2.4.1 is a bug-fix release. Not run.
+- **LiteRT-LM** 0.19.1 → **0.20.0** (M13, P6). Handwritten NPU components now default to off unless the model bundle or a runtime flag enables them (KV-cache updates on ring-buffer models are the exception). The P6 Android/JVM build passed with this pin and Koog 1.4.0. 0.20.1 was under 24 hours old and was not pinned. No model was loaded; no device run.
+
+### Changed (versions)
+- **pydantic-ai-slim** 2.71.0 → **2.77.0**. 2.74.0 fixed four medium PlaywrightBrowser address-block issues in `pydantic-ai-harness` (not installed). 2.76.0 emits `DeprecatedModelWarning` on `gemini-2.5-pro` / `gemini-2.5-flash`. 2.77.0 renames the Pax session store to `SqliteSessionStore`. The course uses none of these APIs. 2.78.0 is a newer minor and was not pinned.
+- **temporalio** 1.36.1 → **1.37.0**, **@temporalio/*** 1.26.0 → **1.27.0**. Cloud API v0.27.0 bindings and an opt-in replay-boundary mode (off by default). Existing replay tests still pass (new histories record flag 2 off; a v1 history from 1.36.0 with flag 2 set still replays).
+- **inspect-ai** 0.3.291 → **0.3.294** (newer patch than the check's 0.3.292).
+- **openai-agents** (syllabus) 0.25.0 → **0.26.2** (newer patch than 0.26.0; 0.26.2 includes a rejected-tool-call fix).
+- **rmcp** 3.11.0 → **3.12.1** (newer patch than 3.12.0). The `-32601` contract test from 3.11.0 still holds.
+- **openai** (`live` extra) 3.57.0 → **3.62.2** (newer patch than 3.60.0; 3.63.0 was under 24 hours old).
+- **@langchain/core** 1.4.1 → **1.5.1** (1.5.2 was under 24 hours old).
+- **ai** (Vercel AI SDK) 7.0.173 → **7.0.188** (newer patch than 7.0.184; 7.0.189 and 7.1.0 were under 24 hours old).
+- **@astrojs/starlight** 0.43.1 → **0.43.2** (Tajik language support). No visual-regression screenshots were re-run for this patch.
+- **Spec Kit** v1.4.3 → **v1.4.7** (newer patch than v1.4.5).
+- **browser-use** 1.0.8 → **1.0.9** (`rotate_proxy()`, Claude prompt caching on OpenRouter and Bedrock). Still isolated from `uv.lock` because of its pydantic pins.
+- Syllabus pins and notes: claude-agent-sdk 0.2.189 / 0.3.335 (0.3.336 was under 24 hours old), Mastra `@mastra/core` 1.86.0 (1.87.0 is a newer minor, not pinned), CameraX 1.7.0 (syllabus only; not a build dependency).
+- **Koog** 1.3.0 → **1.4.0** and **AGP** 9.5.2 → **9.5.3**: both now have published notes (the earlier hold is lifted). Koog's LiteRT executor stays `1.4.0-beta`. P6's JVM, Android host tests and debug APKs built successfully.
+
+### Content
+- **Skills over MCP** (SEP-2640) is in public beta in Claude and Claude Code; MCP Tasks and Elicitation are generally available there. Note added in M9 L9.1 beside SEP-2640.
+- **Claude Opus 4.5** is marked deprecated in the Anthropic Python SDK 2.13.0, with end-of-life **22 Jan 2027** (syllabus note; the `live` extra still pins anthropic 2.8.0).
+- **FFmpeg 9.0.3 "Lei"** (28 Nov 2026) replaces 9.0.2 as the newest 9.0 listed; 9.1 remains the newest 9.1. The course still uses the distro ffmpeg.
+- Optional reading: Koteswara Ivaturi, "The Autonomy Calculus: Building Discipline in Delegating Authority to AI Agents", *California Management Review* Insight, 29 Nov 2026 (not peer-reviewed), linked from M1 L1.4.
+
+### Skipped (with reason)
+- Releases less than 24 hours old on 4 Dec 2026: openai 3.63.0, `@langchain/core` 1.5.2, `ai` 7.0.189 / 7.1.0, `@anthropic-ai/claude-agent-sdk` 0.3.336, LiteRT-LM 0.20.1.
+- **pydantic-ai 2.78.0** and **Mastra 1.87.0**: newer minors than the versions listed in the check, not patches, so left for a later update.
+- A newer llama.cpp nightly than b12774 was not used: b12774 is the official v1.1.0 build, and it passed locally.
+
+### Not run / untested
+- No device, emulator or Galaxy A73 run. LiteRT 2.4.1, LiteRT-LM 0.20.0 and Koog's LiteRT executor were not used to load a model.
+- No real LLM, browser-use agent, judge call or `rotate_proxy` run. CameraX 1.7.0 is a syllabus pin only (no CameraX dependency in the Gradle build).
+- FFmpeg 9.1 / 9.0.3 binaries are not used (the box and CI use distro ffmpeg).
+- llama-cpp-python compatibility with v1.1.0 is unverified. Starlight 0.43.2 was not re-screenshot-compared.
+
 ## [0.8.0] - 2026-11-24 (weekly freshness update of 23 Nov 2026)
 
 Applies the updates from the 23 Nov 2026 weekly check, approved by Arunkumar ("Apply all of the updates"). Pins re-checked against their registries and GitHub releases on 24 Nov 2026. Releases less than 24 hours old on 24 Nov were not pinned (see "Skipped").
