@@ -15,7 +15,7 @@ A speech agent is a pipeline before it's an agent: **VAD** finds speech, **ASR**
 | Stage | Production choice (syllabus) | In the example | Status |
 |---|---|---|---|
 | VAD | silero-vad 6.2.3 | `energy_vad`: frame RMS in dBFS with hangover, on PCM decoded by ffmpeg | real (energy gate), silero *untested* |
-| ASR | whisper.cpp v1.9.5 / faster-whisper 1.2.1 | `scripted_asr`: fixed lines | mock |
+| ASR | whisper.cpp v1.9.6 / faster-whisper 1.2.1 | `scripted_asr`: fixed lines | mock |
 | Diarization | pyannote.audio 4.0.7 | `toy_diarize`: clusters by dominant FFT frequency; works only because the fixture "speakers" are tones | toy |
 | Post-processing | an LLM | a function you pass in | mock |
 

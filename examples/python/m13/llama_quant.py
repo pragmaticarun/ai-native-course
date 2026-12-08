@@ -1,10 +1,10 @@
 """M13 L13.6 / Ex2: quantize a small GGUF model with llama.cpp and chart quality vs speed vs size.
 
 Real tools, run on the box and in the CI `llamacpp` job:
-* llama.cpp release **b12774** (the v1.1.0 build, 26 Nov 2026; its binaries report
-  `version: 1.1.0-dev (build 12774, commit 171527522)`), prebuilt
-  `llama-b12774-bin-ubuntu-x64.tar.gz`. Earlier pins were b12359 (v1.0.0) and b12428.
-  v1.1.0 deprecates `llama_batch` (the course does not call it);
+* llama.cpp release **b12977** (the v1.1.1 build, 4 Dec 2026; its binaries report
+  `version: 1.1.1-dev (build 12977, commit 1579b0254)`), prebuilt
+  `llama-b12977-bin-ubuntu-x64.tar.gz`. Earlier pins were b12359 (v1.0.0), b12428 and b12774 (v1.1.0).
+  v1.1.0 deprecates `llama_batch` (still true in v1.1.1; the course does not call it);
 * model: `ggml-org/models` `tinyllamas/stories15M.gguf` (F32, ~98 MB, a 15M-parameter
   TinyStories Llama). Tiny on purpose: the *method* transfers, the numbers don't.
 
@@ -13,7 +13,7 @@ fixtures/tiny_stories_eval.txt (our own text) with `--kl-divergence` against the
 `llama-bench -o json` for prompt and generation tokens/s. Numbers are x86 CPU numbers, **not**
 Galaxy A73 numbers (the A73 run is untested).
 
-    LLAMA_CPP_DIR=/path/to/llama-b12774 LLAMA_MODEL=/path/to/stories15M.gguf \
+    LLAMA_CPP_DIR=/path/to/llama-b12977 LLAMA_MODEL=/path/to/stories15M.gguf \
         uv run --project ../../python python -m m13.llama_quant
 """
 

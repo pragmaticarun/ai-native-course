@@ -23,7 +23,7 @@ No provider API was called. The adapters in M3 are tested against recorded paylo
 
 ## The web: Playwright first
 
-Playwright (1.65.2, Chromium 159) is the executor in M15. What the example uses:
+Playwright (Python 1.65.3 / npm 1.65.2, Chromium 159) is the executor in M15. What the example uses:
 
 - `page.screenshot()` for pixel observations, `page.evaluate(...)` to collect interactive elements and draw set-of-marks labels;
 - `page.mouse.click(x, y)` for coordinate actions, `locator.fill/click` for element actions, with short timeouts so a bad action is an *invalid action*, not a hang;
@@ -31,7 +31,12 @@ Playwright (1.65.2, Chromium 159) is the executor in M15. What the example uses:
 
 <Snippet path="examples/python/m15/gui_agents.py" />
 
-**browser-use** (1.0.9) wraps an LLM + browser agent; **Playwright MCP** (`@playwright/mcp` 0.0.85) exposes browser actions as MCP tools, mostly over accessibility snapshots. Both are compared, not depended on: no browser-use agent was run for this course.
+**browser-use** (1.0.9, still the newest on PyPI as of 8 Dec 2026; 1.0.10 and 1.0.11 are GitHub-only releases) wraps an LLM + browser agent; **Playwright MCP** (`@playwright/mcp` 0.0.85) exposes browser actions as MCP tools, mostly over accessibility snapshots. Both are compared, not depended on: no browser-use agent was run for this course.
+
+<Aside type="caution" title="Pillow in the isolated browser-use env (GHSA-5x8w-8jj5-q52h)">
+browser-use 1.0.9's own pins can pull Pillow 12.x. Pillow versions through 12.3.0 have a critical heap buffer overflow in FlashPix JPEG decoding ([GHSA-5x8w-8jj5-q52h](https://github.com/advisories/GHSA-5x8w-8jj5-q52h) / CVE-2026-112398), fixed in 13.0.0. The course's isolated CI / `verify.sh` command therefore adds `--with Pillow==13.0.0`. 1.0.10 and 1.0.11 exist only as GitHub releases, not on PyPI, so a "latest on PyPI" pin still lands on 1.0.9.
+</Aside>
+
 
 ### browser-use 1.0.4 → 1.0.8: four small lessons in ten days
 
@@ -48,7 +53,7 @@ Four of the patch releases between 13 and 22 Nov 2026 each make a point from ear
 <Snippet path="examples/python/m15/test_browser_use_notes.py" />
 
 <Aside type="caution" title="What was checked, and what wasn't">
-The constants (`bu-4.0` default, 20 / 2 pruning, the six judgement fields, `judge` / `judge_context`, and 1.0.8's `judge_cached` with its `judge_run` fallback) are checked against the installed **browser-use 1.0.9** package by `test_browser_use_pins.py`. CI runs it in an isolated environment because browser-use pins `pydantic-ai-slim` 2.66.0 and `pydantic` 2.14.3, while the course pins 2.77.0 and 2.14.4. The judgement examples in `fixtures/browser_use_judgements.json` are **hand-written** in that shape and validated against the real `Judgement` model; they were not produced by a real run. No browser-use agent, gateway model or judge call was run (that needs a Browser Use key). The toy cache and judge-cost models' numbers are not BU Bench numbers, and the cached-judge saving was not measured on a real provider.
+The constants (`bu-4.0` default, 20 / 2 pruning, the six judgement fields, `judge` / `judge_context`, and 1.0.8's `judge_cached` with its `judge_run` fallback) are checked against the installed **browser-use 1.0.9** package by `test_browser_use_pins.py`. CI runs it in an isolated environment because browser-use pins `pydantic-ai-slim` 2.66.0 and `pydantic` 2.14.3, while the course pins 2.79.0 and 2.14.4, and it overrides Pillow to 13.0.0 for [GHSA-5x8w-8jj5-q52h](https://github.com/advisories/GHSA-5x8w-8jj5-q52h) (CVE-2026-112398: a critical heap buffer overflow in FlashPix JPEG decoding, fixed in Pillow 13.0.0). The judgement examples in `fixtures/browser_use_judgements.json` are **hand-written** in that shape and validated against the real `Judgement` model; they were not produced by a real run. No browser-use agent, gateway model or judge call was run (that needs a Browser Use key). The toy cache and judge-cost models' numbers are not BU Bench numbers, and the cached-judge saving was not measured on a real provider.
 </Aside>
 
 ## Sandboxes
@@ -62,5 +67,6 @@ Run GUI agents in something you can throw away: a Docker container with Xvfb and
 - Anthropic computer use: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool
 - OpenAI computer use: https://developers.openai.com/api/docs/guides/tools-computer-use
 - Playwright Python: https://playwright.dev/python/ · Playwright MCP: https://github.com/microsoft/playwright-mcp
-- browser-use: https://github.com/browser-use/browser-use · release notes [1.0.9](https://github.com/browser-use/browser-use/releases/tag/1.0.9), [1.0.8](https://github.com/browser-use/browser-use/releases/tag/1.0.8), [1.0.7](https://github.com/browser-use/browser-use/releases/tag/1.0.7), [1.0.6](https://github.com/browser-use/browser-use/releases/tag/1.0.6), [1.0.5](https://github.com/browser-use/browser-use/releases/tag/1.0.5), [1.0.4](https://github.com/browser-use/browser-use/releases/tag/1.0.4) · model prices: https://docs.browser-use.com/open-source/models
+- browser-use: https://github.com/browser-use/browser-use · release notes [1.0.9](https://github.com/browser-use/browser-use/releases/tag/1.0.9), [1.0.8](https://github.com/browser-use/browser-use/releases/tag/1.0.8), [1.0.7](https://github.com/browser-use/browser-use/releases/tag/1.0.7), [1.0.6](https://github.com/browser-use/browser-use/releases/tag/1.0.6), [1.0.5](https://github.com/browser-use/browser-use/releases/tag/1.0.5), [1.0.4](https://github.com/browser-use/browser-use/releases/tag/1.0.4) · GitHub-only [1.0.10](https://github.com/browser-use/browser-use/releases/tag/1.0.10) and [1.0.11](https://github.com/browser-use/browser-use/releases/tag/1.0.11) (not on PyPI as of 8 Dec 2026) · model prices: https://docs.browser-use.com/open-source/models
+- Pillow GHSA-5x8w-8jj5-q52h: https://github.com/advisories/GHSA-5x8w-8jj5-q52h
 - cua: https://github.com/trycua/cua · E2B Desktop: https://github.com/e2b-dev/desktop

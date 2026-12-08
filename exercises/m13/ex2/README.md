@@ -2,7 +2,7 @@
 
 The syllabus exercise is "quantize a small model to Q4 and Q8 with llama.cpp, then chart quality vs
 speed vs size". The quantizing is done for real by `examples/python/m13/llama_quant.py` (llama.cpp
-b12774 / v1.1.0 since 4 Dec 2026, `stories15M.gguf`); run it yourself:
+b12977 / v1.1.1 since 8 Dec 2026, `stories15M.gguf`); run it yourself:
 
 ```bash
 LLAMA_CPP_DIR=... LLAMA_MODEL=.../stories15M.gguf uv run --project ../../python python -m m13.llama_quant
@@ -10,7 +10,7 @@ LLAMA_CPP_DIR=... LLAMA_MODEL=.../stories15M.gguf uv run --project ../../python 
 
 This exercise is the *decision* half, tested against the table that script produced on the course
 box on 14 Nov 2026 with b12359, the v1.0.0 build (x86 CPU, 4 threads;
-`tests/box_llama_b12359.json`; kept as fixed input, a re-run on b12428, and a re-run on b12774 on 4 Dec 2026, gave the same quality
+`tests/box_llama_b12359.json`; kept as fixed input, a re-run on b12428, a re-run on b12774 on 4 Dec 2026, and a re-run on b12977 on 8 Dec 2026, gave the same quality
 numbers within noise). Write:
 
 1. `pareto(rows)`: the rows no other row beats on all three of size (smaller), quality (lower

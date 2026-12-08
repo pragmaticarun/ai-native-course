@@ -10,16 +10,16 @@ import { Aside } from "@astrojs/starlight/components";
 | Runtime | Version (checked) | Model format | A73 path | Tool calling | Licence (GitHub) |
 |---|---|---|---|---|---|
 | **LiteRT-LM** | 0.20.0 | `.litertlm` | CPU (XNNPACK) baseline; GPU "verify on device"; handwritten NPU components off by default unless the model bundle or a flag enables them | supported (per docs) | Apache-2.0 |
-| **llama.cpp** | v1.1.0; course pin build b12774 | GGUF | CPU (arm64 NEON); Adreno 642L not on the OpenCL verified list | via `llama-server` / chat templates | MIT |
+| **llama.cpp** | v1.1.1; course pin build b12977 | GGUF | CPU (arm64 NEON); Adreno 642L not on the OpenCL verified list | via `llama-server` / chat templates | MIT |
 | **ExecuTorch** | v1.6.0 (Maven `executorch-android` 1.5.1) | `.pte` | XNNPACK CPU; Qualcomm backend excludes SM7325 | in your app code | BSD-style (GitHub reports NOASSERTION) |
 | **ONNX Runtime GenAI** | 0.20.0 (ORT 1.32.0); install from PyPI/Maven/npm only while its GitHub repo is private ([L13.6](/ai-native-course/on-device-media/m13/quantization/)) | ONNX | CPU; QNN EP on HTP is a stretch | in your app code | MIT |
 | **MLC LLM** | not verified (no stable release) | MLC | conceptual only | — | Apache-2.0 |
 | MediaPipe LLM Inference | tasks-genai 0.10.35, **deprecated** | `.task` | migrate to LiteRT-LM | — | — |
 
-What we actually ran: **llama.cpp b12774 on x86 CPU** (the v1.1.0 build; earlier tables used b12359, then b12428) (quantize, perplexity, bench: [L13.6](/ai-native-course/on-device-media/m13/quantization/)) and **ONNX Runtime 1.32.0 on x86 CPU**. LiteRT-LM, ExecuTorch and ORT GenAI were **not run** (they need Android or model exports outside this module's scope). The LiteRT runtime itself is pinned at **2.4.1** (2.4.0 notes: FlashAttention on Android OpenCL, MoE, lower GPU memory for 4-bit weights; 2.4.1 is a bug-fix release). It was not run here.
+What we actually ran: **llama.cpp b12977 on x86 CPU** (the v1.1.1 build; earlier tables used b12359, then b12428, then b12774 / v1.1.0) (quantize, perplexity, bench: [L13.6](/ai-native-course/on-device-media/m13/quantization/)) and **ONNX Runtime 1.32.0 on x86 CPU**. LiteRT-LM, ExecuTorch and ORT GenAI were **not run** (they need Android or model exports outside this module's scope). The LiteRT runtime itself is pinned at **2.4.1** (2.4.0 notes: FlashAttention on Android OpenCL, MoE, lower GPU memory for 4-bit weights; 2.4.1 is a bug-fix release). It was not run here.
 
 <Aside type="note" title="A llama.cpp v1.1.0 detail">
-The `v1.1.0` GitHub release (26 Nov 2026) carries no binaries of its own; its notes point at nightly build `b12774`, published the same morning. llama.cpp still ships a numbered `bNNNNN` build for every merge, so the course pins that build: `llama-b12774-bin-ubuntu-x64.tar.gz`, whose tools report `version: 1.1.0-dev (build 12774, commit 171527522)`. v1.0.0 is no longer the latest tag. v1.1.0 deprecates the old `llama_batch` API in favour of `llama_batch_ext` and `llama_process`; the course does not call `llama_batch`.
+The `v1.1.1` GitHub release (4 Dec 2026) carries no binaries of its own; `nightly-tag.txt` points at build `b12977`. llama.cpp still ships a numbered `bNNNNN` build for every merge, so the course pins that build: `llama-b12977-bin-ubuntu-x64.tar.gz`, whose tools report `version: 1.1.1-dev (build 12977, commit 1579b0254)`. v1.1.0 deprecates the old `llama_batch` API in favour of `llama_batch_ext` and `llama_process`; that remains true in v1.1.1. The course does not call `llama_batch`.
 </Aside>
 
 ## LiteRT-LM on Android (documented)
@@ -35,6 +35,6 @@ Kotlin `Engine` / `Conversation` with a streaming `Flow`; `.litertlm` models fro
 ## Sources
 - LiteRT-LM: https://github.com/google-ai-edge/LiteRT-LM · Android guide: https://developers.google.com/edge/litert-lm/android
 - llama.cpp: https://github.com/ggml-org/llama.cpp · v1.1.0: https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.0 · v1.0 post: https://huggingface.co/blog/ggml-org/llama-cpp-v1 · Android: https://github.com/ggml-org/llama.cpp/blob/master/docs/android.md
-- LiteRT 2.4.0 / 2.4.1: https://github.com/google-ai-edge/LiteRT/releases/tag/v2.4.0 · https://github.com/google-ai-edge/LiteRT/releases/tag/v2.4.1 · LiteRT-LM 0.20.0: https://github.com/google-ai-edge/LiteRT-LM/releases/tag/v0.20.0
+- LiteRT 2.4.0 / 2.4.1: https://github.com/google-ai-edge/LiteRT/releases/tag/v2.4.0 · https://github.com/google-ai-edge/LiteRT/releases/tag/v2.4.1 · LiteRT-LM 0.20.1: https://github.com/google-ai-edge/LiteRT-LM/releases/tag/v0.20.1
 - ExecuTorch: https://docs.pytorch.org/executorch/stable/index.html · ORT GenAI: https://onnxruntime.ai/docs/genai/
 - MLC LLM: https://llm.mlc.ai/docs/ · MediaPipe LLM Inference (deprecated): https://developers.google.com/edge/mediapipe/solutions/genai/llm_inference

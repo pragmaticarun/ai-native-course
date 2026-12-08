@@ -21,7 +21,7 @@ python_checks() {
     && bash ../scripts/typecheck_python.sh \
     && uv run pytest -q -rs ../examples/python \
     && M15_REQUIRE_BROWSER_USE=1 BROWSER_USE_NO_UPDATE_CHECK=1 ANONYMIZED_TELEMETRY=false uv run --isolated --no-project \
-      --with browser-use==1.0.9 --with pytest==9.2.0 --with pytest-asyncio==1.5.0 \
+      --with browser-use==1.0.9 --with Pillow==13.0.0 --with pytest==9.2.0 --with pytest-asyncio==1.5.0 \
       pytest -q -rs -c ../pytest.ini ../examples/python/m15/test_browser_use_pins.py \
     && uv run python ../scripts/validate_quizzes.py)
 }

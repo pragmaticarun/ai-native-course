@@ -69,6 +69,8 @@ The tests (`test_supply_chain.py`) run it on fixtures and on this repository:
 - **Tokens.** A deploy job with `id-token: write` that also runs `pip install` is flagged, and the split version passes. Run on this repo's own workflows, the checker caught that our Pages deploy granted `id-token: write` at the top level, which reached the build job running `withastro/action` (a full `pnpm install`). **We fixed it in v0.8.0:** now only the `deploy` job, which runs `actions/deploy-pages` alone, has `pages: write` and `id-token: write`.
 - **Practice what we teach.** `python/pyproject.toml` sets `exclude-newer = "1 day"`, every `uv.lock` registry package has sha256 hashes, and both `pnpm-workspace.yaml` files write down `minimumReleaseAge: 1440`.
 
+A cooldown and a PyPI pin are not the whole story. **Fixes can ship as GitHub-only releases.** browser-use 1.0.10 (30 Nov 2026) and 1.0.11 (2 Dec 2026) were published on GitHub but were not on PyPI as of 8 Dec 2026, so a "latest on PyPI" install still gets 1.0.9. Check the project's GitHub releases as well as the registry, and record when a fix isn't installable from the pin's source.
+
 The rules are the course's, not a published standard. In a real repo, add `pip-audit` or `osv-scanner` for known vulnerabilities, and put the dependency rule into the agent's instructions ([M10 rules files](/ai-native-course/ai-native/m10/rules-files/), [M11 review](/ai-native-course/ai-native/m11/review/)).
 
 ## C++/Rust notes
