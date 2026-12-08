@@ -6,15 +6,16 @@ requires-python = ">=3.13"
 # Pinned per SYLLABUS.md v0.3 section 2.4. Only what M0-M15 need is installed for now;
 # later modules add their dependencies when their lessons land.
 dependencies = [
-  "inspect-ai==0.3.294",
-  "langgraph==1.2.24",
+  "inspect-ai==0.3.295",
+  "langgraph==1.2.25",
+  "langchain-core==1.9.1",
   "mcp==2.3.0",
   "onnx==1.23.2",
   "onnxruntime==1.32.0",
-  "playwright==1.65.2",
+  "playwright==1.65.3",
   "opentelemetry-sdk==1.45.2",
   "pydantic==2.14.4",
-  "pydantic-ai-slim==2.77.0",
+  "pydantic-ai-slim==2.79.0",
   "pyyaml==6.0.3",
   "temporalio==1.37.0",
 ]

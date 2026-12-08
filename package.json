@@ -5,14 +5,14 @@
   "engines": {
     "node": ">=24"
   },
-  "packageManager": "pnpm@12.18.0",
+  "packageManager": "pnpm@12.27.0",
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
   "dependencies": {
-    "@langchain/core": "1.5.1",
-    "@langchain/langgraph": "1.7.5",
+    "@langchain/core": "1.5.2",
+    "@langchain/langgraph": "1.7.7",
     "@modelcontextprotocol/client": "2.4.0",
     "@modelcontextprotocol/server": "2.4.0",
     "@temporalio/activity": "1.27.0",
@@ -20,7 +20,7 @@
     "@temporalio/testing": "1.27.0",
     "@temporalio/worker": "1.27.0",
     "@temporalio/workflow": "1.27.0",
-    "ai": "7.0.188",
+    "ai": "7.1.1",
     "zod": "4.6.7"
   },
   "devDependencies": {

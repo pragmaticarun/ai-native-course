@@ -40,6 +40,9 @@ The trade-off is the same for all three: you give up watching each step and get 
 
 These products also come and go. **Google Jules**, an early background agent, went read-only after 11 Nov 2026 and shuts down on 31 Dec 2026, according to Google's own changelog (it offers an export of settings, sessions and patches). Keep your agent setup (rules files, skills, CI guardrails) in the repo, where it outlives any one vendor's product.
 
+Practice notes, as of the 7 Dec 2026 check (*untested here*): **Claude Code** has background skills (skills that keep running after the turn); **AWS Kiro Crew** is a multi-agent crew product in Kiro; **Google Antigravity Remote Agents** run agents away from the local IDE. The [Vercel AI SDK](https://ai-sdk.dev/) pin is `ai` 7.1.1: harness adapters (including Cursor), steering, durable agents, and code mode. Treat vendor pages as the source of truth; none of these were run for this update.
+
+
 ## What actually differs
 
 1. **Approval model.** Per action (IDE), per rule (CLI), or per PR (cloud). The later the approval, the more your tests and review must catch.
@@ -58,3 +61,4 @@ These products also come and go. **Google Jules**, an early background agent, we
 - Gemini CLI headless: https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/headless.md
 - Cursor cloud agents: https://cursor.com/docs/cloud-agent
 - Jules turndown (29 Oct 2026): https://jules.google/docs/changelog/2026-10-29/
+- Claude Code skills: https://code.claude.com/docs/en/skills · AWS Kiro: https://kiro.dev/ · Google Antigravity: https://antigravity.google/ · Vercel AI SDK 7.1: https://ai-sdk.dev/

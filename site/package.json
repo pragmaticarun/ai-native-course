@@ -2,7 +2,7 @@
   "name": "ai-native-course-site",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.18.0",
+  "packageManager": "pnpm@12.27.0",
   "engines": {
     "node": ">=24"
   },
@@ -13,7 +13,7 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "7.4.13",
+    "astro": "7.4.14",
     "@astrojs/starlight": "0.43.2",
     "starlight-links-validator": "0.27.0",
     "yaml": "2.9.1",

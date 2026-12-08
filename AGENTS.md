@@ -10,7 +10,7 @@ Verify: `./verify.sh`
 - Default to mock models. Never add tests that need API keys or call model providers. Network exceptions:
   Temporal tests (M8) let the Temporal SDKs download their test/dev server binaries, the CI `speckit`
   job installs Spec Kit from GitHub, the CI `llamacpp` job downloads a pinned llama.cpp build and model,
-  and the CI `python` job installs browser-use 1.0.9 from PyPI into an isolated env for
+  and the CI `python` job installs browser-use 1.0.9 from PyPI into an isolated env (Pillow 13.0.0 override for GHSA-5x8w-8jj5-q52h) for
   `examples/python/m15/test_browser_use_pins.py` (no Agent is built, no model is called).
 - Exercises: the solution must pass and the starter must fail (`scripts/check_exercises.py`).
 - New dependencies need the owner's OK: exact `==` pins, update `python/uv.lock` / `pnpm-lock.yaml`

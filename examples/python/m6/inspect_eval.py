@@ -1,7 +1,8 @@
 """L6.2: the same idea in Inspect AI (UK AISI's eval framework), offline.
 
 Inspect's built-in `mockllm/model` provider returns outputs we script, so the
-task runs in CI with no API key. Tested with inspect-ai 0.3.294.
+task runs in CI with no API key. Tested with inspect-ai 0.3.295
+(no longer records credentials in logs).
 Swap `model=` for a real provider id to run it live (not exercised in CI).
 """
 

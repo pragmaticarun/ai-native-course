@@ -14,7 +14,7 @@ The Galaxy A73 isn't on the Gemini Nano supported-device lists, and although the
 
 ## What it is
 
-ML Kit GenAI runs Gemini Nano on the device through **AICore**, an Android system service. There are **task APIs** (summarization, proofreading, rewriting, image description, speech recognition) and **direct model access** through the Prompt API (`com.google.mlkit:genai-prompt`, latest `1.0.0-beta5`; the docs show beta4).
+ML Kit GenAI runs Gemini Nano on the device through **AICore**, an Android system service. There are **task APIs** (summarization, proofreading, rewriting, image description, speech recognition) and **direct model access** through the Prompt API (`com.google.mlkit:genai-prompt`, latest `1.0.0-beta5`; the docs still show beta4).
 
 Documented limits to design around:
 
@@ -51,6 +51,6 @@ The Kotlin twin lives in commonMain and is tested on the JVM:
 - Gate calls on `Lifecycle.State.RESUMED`: the foreground-only rule makes background work a design error, not a retry.
 
 ## Sources
-- ML Kit GenAI: https://developers.google.com/ml-kit/genai · Prompt API: https://developers.google.com/ml-kit/genai/prompt/android/get-started
+- ML Kit GenAI: https://developers.google.com/ml-kit/genai · Prompt API: https://developers.google.com/ml-kit/genai/prompt/android/get-started (device list last updated 1 Dec 2026; the Galaxy A73 is still unsupported)
 - Speech recognition: https://developers.google.com/ml-kit/genai/speech-recognition/android
 - Model tiers: https://firebase.google.com/docs/ai-logic/hybrid/android/configuration-options

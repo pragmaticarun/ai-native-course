@@ -2,6 +2,53 @@
 
 All notable changes to the course. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.10.0] - 2026-12-08 (weekly freshness update of 7 Dec 2026)
+
+Applies the updates from the 7 Dec 2026 weekly check, approved by Arunkumar on 8 Dec 2026 ("Apply ALL updates"). Pins re-checked against their registries and GitHub releases on 8 Dec 2026. Releases less than 24 hours old on 8 Dec were not pinned (see "Skipped"). The 24-hour cooldown cutoff used was 7 Dec 2026 03:28 UTC.
+
+### Changed (HIGH)
+- **browser-use** stays **1.0.9**, still the newest release on PyPI as of 8 Dec 2026. GitHub has 1.0.10 (30 Nov) and 1.0.11 (2 Dec) as GitHub-only releases. The isolated CI / `verify.sh` environment now also pins **Pillow 13.0.0** for [GHSA-5x8w-8jj5-q52h](https://github.com/advisories/GHSA-5x8w-8jj5-q52h) / CVE-2026-112398 (critical heap buffer overflow in FlashPix JPEG decoding in Pillow ≤12.3.0). `uv run --with Pillow==13.0.0` cannot resolve because browser-use pins `pillow==12.3.0` exactly, so the check uses `uv pip install --overrides` in a throwaway venv (`scripts/run_browser_use_pins.sh`). M15 adds a warning; M12 notes that fixes can ship as GitHub-only releases.
+- **Playwright** Python **1.65.2 → 1.65.3**; the syllabus npm Playwright line is **1.65.2**.
+- **Kotlin 2.4.21 → 2.5.0** (KMP catalog, M2 android-kmp, P6, Versions, syllabus). A full P6/KMP build with Gradle 9.9.1, Koog 1.4.0 and LiteRT-LM 0.20.1 succeeded locally: 71 tests, 0 failed, 0 errors, 0 skipped (`:shared` jvmTest 26 + testAndroidHostTest 26, `:p6-agent` jvmTest 9 + testAndroidHostTest 9, `:p6-app:testDebugUnitTest` 1), plus `assembleDebug`, `assembleDebugAndroidTest` and `checkDebugAarMetadata`. Compose BOM stays 2026.09.00.
+- **pydantic-ai-slim / pydantic-graph 2.77.0 → 2.79.0**. 2.78.0: `WrapUpAtLimits` now returns a wrapped-up answer at `cost_limit` and before the run `timeout=` instead of raising (pass `timeout_margin=None` to keep raising on the deadline); `CurrentTime` is renamed `AnnounceCurrentTime` (deprecated alias). `TemporalAgent` stays deprecated (since 2.68.0) in favour of `TemporalDurability`, which is what the course uses. No course example used the renamed APIs, so no production code changed. M3 and M8 notes were added.
+
+### Changed (versions)
+- **llama.cpp** v1.1.0 / b12774 → **v1.1.1 / b12977** (M13, CI `llamacpp` job). The `v1.1.1` tag (4 Dec 2026) has no binaries; `nightly-tag.txt` points at b12977, whose tools report `version: 1.1.1-dev (build 12977, commit 1579b0254)`. **L13.6** was re-measured on the course box (same 4-thread script) on 8 Dec 2026. Quality numbers were identical to the 4 Dec b12774 table (F32 98.4 / 5.282 / 1.0 / 0.0 / 100.0; Q8_0 26.7 / 5.289 / 1.0014 / 0.0011 / 97.4; Q4_K_M 21.0 / 5.429 / 1.0279 / 0.0269 / 90.7; Q4_0 19.1 / 5.944 / 1.1253 / 0.1115 / 83.3). Speeds were lower (shared box): F32 6586.6 / 832.8, Q8_0 24829.5 / 2441.7, Q4_K_M 11030.7 / 1981.6, Q4_0 31667.1 / 3883.0 prompt/gen t/s. `-ctk q8_0` still fails: "K cache type q8_0 with block size 32 does not divide n_embd_head_k=48". Ex 13.2 keeps the 14 Nov b12359 table as fixed input.
+- **Mastra** `@mastra/core` (syllabus) 1.86.0 → **1.87.0**.
+- **langchain-core** → **1.9.1**, pinned directly so uv does not resolve 1.9.2. Message ids are on by default in 1.9.1. The 7 Dec check said not to take 1.9.2 (uploaded 7 Dec 02:05 UTC; past cooldown on 8 Dec, but excluded on purpose).
+- **langgraph** 1.2.24 → **1.2.25**, **@langchain/langgraph** 1.7.5 → **1.7.7**, **@langchain/core** 1.5.1 → **1.5.2**.
+- **ai** (Vercel AI SDK) 7.0.188 → **7.1.1** (newer patch than 7.1.0). M3 and M11 note harness adapters (including Cursor), steering, durable agents, and code mode.
+- **inspect-ai** 0.3.294 → **0.3.295** (no longer records credentials in logs; M6 note).
+- **Spec Kit** v1.4.7 → **v1.4.8**.
+- **LiteRT-LM** 0.20.0 → **0.20.1** (catalog, P6, syllabus).
+- **MediaPipe** Tasks vision/audio (syllabus) 1.2.3 → **1.3.0**.
+- **@openai/agents** (syllabus) 0.22.0 → **0.23.1**.
+- **whisper.cpp** v1.9.5 → **v1.9.6** (M14 / syllabus).
+- **Astro** 7.4.13 → **7.4.14**.
+- **uv** (CI) → **0.13.13**, **setup-uv** → **v10.4.2**, **pnpm** 12.26.x / packageManager → **12.27.0** (12.28.0 was under 24 hours old).
+- Syllabus pins and notes: claude-agent-sdk 0.2.190 / 0.3.337 (0.3.339 was under 24 hours old), Appium 4.0.2 (newer patch than the check's 4.0.0; 4.0.0 dates to 15 Nov), FFmpeg 8.1.4 and 8.0.4 listed alongside 9.1 / 9.0.3 (still unused; the box and CI use distro ffmpeg).
+
+### Content
+- **ML Kit Prompt API** pin remains `genai-prompt 1.0.0-beta5`; the agent API page now shows **appfunctions 1.0.0-rc01**. Jetpack **AppFunctions 1.1.0-alpha01** adds behaviour hints that can be compared with MCP tool annotations (M13). Compatibility of `genai-agent` 1.0.0-alpha1 with these pins is untested.
+- **Gemini Nano** device list date updated to **1 Dec 2026**; the Galaxy A73 is still unsupported.
+- **Claude Sonnet 4.5** was retired on the API on **30 Nov 2026** (syllabus, next to the existing Opus 4.5 note). The `live` extra still pins anthropic 2.8.0.
+- M11 practice notes (untested): Claude Code background skills, AWS Kiro Crew, Google Antigravity Remote Agents, and the Vercel AI 7.1 lines above.
+- Optional reading: Fernando Vergara, *The Vergara Agentic Autonomy Scale* (V0–V6), version 1.1 (2026), DOI 10.5281/zenodo.24686999 (vendor-written, not peer-reviewed), linked from M1 L1.4.
+
+### Skipped (with reason)
+- **Compose BOM** stays **2026.09.00** (compileSdk 37.1 issue, held since v0.8.0).
+- **langchain-core 1.9.2**: past the 24-hour cooldown on 8 Dec 2026, but the 7 Dec check said to take 1.9.1 and not 1.9.2.
+- Releases less than 24 hours old on 8 Dec 2026: openai 3.66.0, anthropic 2.18.0, `@anthropic-ai/claude-agent-sdk` 0.3.339, pnpm 12.28.0.
+- The `live` extra is still openai 3.62.2 / anthropic 2.8.0.
+- browser-use 1.0.10 / 1.0.11 were not used: they are not on PyPI.
+- A newer llama.cpp nightly than b12977 was not used: b12977 is the official v1.1.1 build.
+
+### Not run / untested
+- No device, emulator or Galaxy A73 run. LiteRT-LM 0.20.1 and Koog's LiteRT executor were not used to load a model. MediaPipe 1.3.0, AppFunctions 1.1.0-alpha01 / 1.0.0-rc01 and ML Kit Prompt API beta5 were not built against.
+- No real LLM, browser-use agent, judge call, or Mastra / Vercel AI 7.1 / Claude Code / Kiro / Antigravity product run.
+- FFmpeg 9.1 / 9.0.3 / 8.1.4 / 8.0.4 binaries are not used (the box and CI use distro ffmpeg).
+- llama-cpp-python compatibility with v1.1.1 is unverified. Appium 4.0.2 is a syllabus line only.
+
 ## [0.9.0] - 2026-12-04 (weekly freshness update of 30 Nov 2026)
 
 Applies the updates from the 30 Nov 2026 weekly check, approved by Arunkumar ("Apply ALL updates"). Pins re-checked against their registries and GitHub releases on 4 Dec 2026. Releases less than 24 hours old on 4 Dec were not pinned (see "Skipped").
