@@ -3,7 +3,8 @@
 Real tools, run on the box and in the CI `llamacpp` job:
 * llama.cpp release **b12977** (the v1.1.1 build, 4 Dec 2026; its binaries report
   `version: 1.1.1-dev (build 12977, commit 1579b0254)`), prebuilt
-  `llama-b12977-bin-ubuntu-x64.tar.gz`. Earlier pins were b12359 (v1.0.0), b12428 and b12774 (v1.1.0).
+  `llama-b12977-bin-ubuntu-x64.tar.gz`. Earlier pins were b12359 (v1.0.0),
+  b12428 and b12774 (v1.1.0).
   v1.1.0 deprecates `llama_batch` (still true in v1.1.1; the course does not call it);
 * model: `ggml-org/models` `tinyllamas/stories15M.gguf` (F32, ~98 MB, a 15M-parameter
   TinyStories Llama). Tiny on purpose: the *method* transfers, the numbers don't.

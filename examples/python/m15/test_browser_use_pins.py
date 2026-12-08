@@ -2,7 +2,8 @@
 
 Skipped unless browser-use is installed: its exact pins (pydantic-ai-slim 2.66.0,
 pydantic 2.14.3) conflict with the course lock, so CI runs this file in an isolated env:
-    uv run --isolated --no-project --with browser-use==1.0.9 --with Pillow==13.0.0 --with pytest==9.2.0 \\
+    uv run --isolated --no-project --with browser-use==1.0.9 \\
+        --with Pillow==13.0.0 --with pytest==9.2.0 --with pytest-asyncio==1.5.0 \\
         pytest -c ../pytest.ini ../examples/python/m15/test_browser_use_pins.py
 Nothing here constructs an Agent or calls a model (no key, no network).
 """
