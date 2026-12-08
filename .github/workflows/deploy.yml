@@ -23,7 +23,7 @@ jobs:
         with:
           path: site
           node-version: 24
-          package-manager: pnpm@12.18.0
+          package-manager: pnpm@12.27.0
 
   deploy:
     needs: build

@@ -30,9 +30,9 @@ jobs:
       M15_REQUIRE_BROWSER: "1"
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.3.3
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
-          version: "0.13.8"
+          version: "0.13.13"
       - name: Install ffmpeg and GStreamer (M2 frame grab, M8/M9 media, M14 tools and pipeline validator)
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg gstreamer1.0-tools gstreamer1.0-plugins-base gstreamer1.0-plugins-good
       - run: uv sync --locked
@@ -51,7 +51,7 @@ jobs:
           ANONYMIZED_TELEMETRY: "false"
         run: >
           uv run --isolated --no-project --python ${{ matrix.python }}
-          --with browser-use==1.0.9 --with pytest==9.2.0 --with pytest-asyncio==1.5.0
+          --with browser-use==1.0.9 --with Pillow==13.0.0 --with pytest==9.2.0 --with pytest-asyncio==1.5.0
           pytest -q -rs -c ../pytest.ini ../examples/python/m15/test_browser_use_pins.py
       - name: Exercises and projects (solutions pass, starters fail)
         run: uv run python ../scripts/check_exercises.py --lang py
@@ -161,9 +161,9 @@ jobs:
           cargo clippy --all-targets --locked -- -D warnings
           cargo test --locked
           cargo build --locked
-      - uses: astral-sh/setup-uv@v10.3.3
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
-          version: "0.13.8"
+          version: "0.13.13"
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
@@ -194,17 +194,17 @@ jobs:
         run: uv run pytest -q -rs ../examples/python/m10 -k "bench or audit"
 
   speckit:
-    name: Spec Kit v1.4.7 template check (M10)
+    name: Spec Kit v1.4.8 template check (M10)
     runs-on: ubuntu-latest
     env:
       COURSE_LLM_PROVIDER: mock
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.3.3
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
-          version: "0.13.8"
+          version: "0.13.13"
       - name: specify init (from the tagged GitHub release; no agent CLI needed)
-        run: uvx --from git+https://github.com/github/spec-kit.git@v1.4.7 specify init /tmp/sk --integration claude --script sh --ignore-agent-tools --non-interactive
+        run: uvx --from git+https://github.com/github/spec-kit.git@v1.4.8 specify init /tmp/sk --integration claude --script sh --ignore-agent-tools --non-interactive
       - name: Course spec parser vs the real template (skips become failures)
         working-directory: python
         env:
@@ -213,22 +213,22 @@ jobs:
         run: uv sync --locked && uv run pytest -q -rs ../examples/python/m10
 
   llamacpp:
-    name: llama.cpp b12774 quantization (M13, real binaries, x86 CPU)
+    name: llama.cpp b12977 quantization (M13, real binaries, x86 CPU)
     runs-on: ubuntu-latest
     env:
       COURSE_LLM_PROVIDER: mock
       M13_REQUIRE_LLAMA: "1"
-      LLAMA_CPP_DIR: /tmp/llama/llama-b12774
+      LLAMA_CPP_DIR: /tmp/llama/llama-b12977
       LLAMA_MODEL: /tmp/llama/stories15M.gguf
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.3.3
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
-          version: "0.13.8"
-      - name: Download llama.cpp b12774 (v1.1.0 build) and stories15M
+          version: "0.13.13"
+      - name: Download llama.cpp b12977 (v1.1.1 build) and stories15M
         run: |
           mkdir -p /tmp/llama && cd /tmp/llama
-          curl -fsSL -o llama.tgz https://github.com/ggml-org/llama.cpp/releases/download/b12774/llama-b12774-bin-ubuntu-x64.tar.gz
+          curl -fsSL -o llama.tgz https://github.com/ggml-org/llama.cpp/releases/download/b12977/llama-b12977-bin-ubuntu-x64.tar.gz
           tar xzf llama.tgz && ls
           curl -fsSL -o stories15M.gguf https://huggingface.co/ggml-org/models/resolve/main/tinyllamas/stories15M.gguf
       - name: Quantize, perplexity, KL divergence, bench (skips become failures)
